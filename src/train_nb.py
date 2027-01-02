@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
-from sklearn.metrics import accuracy_score, f1_score
+from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 
 config = yaml.safe_load(open("params.yaml"))["train"]
 train = pd.read_csv("data/processed/train.csv")
@@ -26,6 +26,8 @@ with mlflow.start_run(run_name="tfidf-naive-bayes"):
     scores = {"accuracy": accuracy_score(test["queue"], pred),
               "f1_score": f1_score(test["queue"], pred, average="weighted")}
     mlflow.log_param("algorithm", "MultinomialNB")
+    scores["precision"] = precision_score(test["queue"], pred, average="weighted")
+    scores["recall"] = recall_score(test["queue"], pred, average="weighted")
     mlflow.log_metrics(scores)
     joblib.dump(model, "models/ticket_router_nb.pkl")
     print(scores)
