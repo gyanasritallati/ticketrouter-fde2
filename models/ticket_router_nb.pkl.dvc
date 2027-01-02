@@ -1,0 +1,5 @@
+outs:
+- md5: 0d56b31790d3d79c7e64730f38c83e88
+  size: 120177
+  hash: md5
+  path: ticket_router_nb.pkl
